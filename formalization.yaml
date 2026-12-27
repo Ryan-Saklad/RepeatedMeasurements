@@ -1,0 +1,361 @@
+version: v0.4
+
+project:
+  name: "When Do Repeated Measurements Match Exact Observations?"
+  description: >-
+    Under an exogenous finite randomized sampling design with draw-dependent linear targets and
+    squared error over unknown means in [-1, 1]^N, compare arbitrary (and linear) estimators that
+    observe repeated noisy readings at each selected site against exact observations of the
+    selected site means. For independent readings with second moments at most one and site- and
+    draw-dependent counts k(omega, i), weight each draw by the squared seminorm of the site's
+    target coefficient and normalize to obtain its count profile a. Ignore zero-weight sites.
+    For C >= 1, require C k > 1 for each positive count with a_k > 0 and
+    sum_{k > 0, a_k > 0} a_k / (C k - 1) <= a_0 at each such site. Then every exact sign-cube
+    risk bound transfers to a continuous polynomial rule with factor C. At C = 1
+    exact-cube and repeated-measurement attainable risk bounds coincide for both unrestricted and
+    linear rules (Theorem 1). For any prescribed common finite count profile, every factor C
+    violating the criterion fails strictly on a finite randomized design even against a linear
+    exact rule (Theorem 2), yielding the sharp factor max(1, 1 / (k (1 - rho))) for equal counts
+    (Corollary 3). For draw-wise common counts and readings in the cube, an elementary whole-record
+    averaging rule transfers exact guarantees without interpolation (Proposition 4). If the test
+    passes at C > 1 and some site has positive weight, shrinkage improves the finite-design factor
+    using a target envelope or the omitted mass fraction and population size (Corollary 6).
+    We give a differential proof of the random-count sign bound used by Tao (Lemma 7).
+    An exchangeable prefix family gives sharpness for within-site covariance caps lambda in [0, 1]
+    with effective count nu_k = k / (1 + (k - 1) lambda) (Theorem 9). The ordered extension
+    uses a positive definite correlation matrix R with
+    nu_k = 1^T R_k^(-1) 1, ternary real and conditional-linear sign witnesses, and the decaying
+    correlation separation at half coverage (Proposition 10).
+  authors:
+    - Ryan Saklad
+  responsible_maintainers:
+    - Ryan Saklad
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.ST, math.PR]
+  msc2020: [62C20, 62D05, 62J05]
+
+sources:
+  - title: "When Do Repeated Measurements Match Exact Observations?"
+    authors:
+      - Ryan Saklad
+    type: original-proof
+    relationship: other
+    author_endorsement: participated
+    note: >-
+      Original mathematical results and Lean 4 formalization establishing the sharp universal
+      profile comparison for heterogeneous independent repeated measurements (Theorem 1),
+      prescribed-profile finite-design sharpness including real frequencies and zero-omission
+      failure (Theorem 2), the equal-count sharp factor max(1, 1 / (k (1 - rho))) (Corollary 3),
+      whole-record transfer and factor-one equivalence (Proposition 4), strict finite-design
+      shrinkage factors for C > 1 (Corollary 6), the correlated within-site covariance-cap
+      transfer, shrinkage, coherent exchangeable prefix family, and universal equivalence via
+      nu_k = k / (1 + (k - 1) lambda) (Theorem 9), and the ordered positive definite correlation
+      matrix transfer, ternary real and conditional-linear sign prefix families, universal
+      equivalences, and decaying-product separation at half coverage (Proposition 10). Classical
+      and prior components distinguished from the new claims include: multiaffine/endpoint
+      interpolation (Schlag 2007; Hull 2026; Sudijono, Dobriban, and Tchetgen Tchetgen 2026),
+      unequal-count product-form averaging and Hoeffding-Efron-Stein ANOVA decompositions
+      (Hoeffding 1948; Efron and Stein 1981; Korolyuk and Borovskich 1994; Owen 2013; O'Donnell
+      2014; Kuntz, Crucinio, and Johansen 2022), two-stage survey response variance (Cochran
+      1977; Hansen, Hurwitz, and Bershad 1961), the fixed-count signed Bernoulli minimax bound
+      due to Rubin (Wald 1950, p. 142 n. 11) and Hodges and Lehmann (1950, 1951, 1982) as well as
+      the random-count Bayes formula (Tao 2026, Section 4), cluster and GLS effective sample size
+      formulas (Kish 1965; Donner, Birkett, and Buck 1981; Faes et al. 2009; Bay and Yearick
+      2026; Aitken 1936; Liang and Zeger 1986), two-color Polya/beta-binomial Hahn moments
+      (Eggenberger and Polya 1923; Skellam 1948; Blackwell and MacQueen 1973; Griffiths and
+      Spano 2011), Qaqish's (2003) conditional linear binary family (and Preisser and Qaqish
+      2014), and the Ornstein-Uhlenbeck / AR(1) decaying-product precision formula (Kiselak and
+      Stehlik 2008; Baran and Stehlik 2015).
+  - title: "Worst-case analysis for randomly collected data"
+    authors:
+      - J. Y. Chen
+      - G. Valiant
+      - P. Valiant
+    id: "Advances in Neural Information Processing Systems 33, 2020 (arXiv:1911.03605v2)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the arbitrary joint random sample-and-target model and compares semilinear and arbitrary estimators."
+  - title: "Faster algorithms and constant lower bounds for the worst-case expected error"
+    authors:
+      - J. Brown-Cohen
+    id: "Advances in Neural Information Processing Systems 34, 2021 (arXiv:2112.13832v1)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Studies exact-observation worst-case expected error under randomized sampling designs."
+  - title: "How to attain minimax risk with applications to distribution-free nonparametric estimation and testing"
+    authors:
+      - K. H. Schlag
+    id: "European University Institute, Economics Working Paper ECO 2007/04, 2007"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Gives independent endpoint randomization and deterministic expectation under convex loss for bounded observations."
+  - title: "Robust experimental design and estimation with bounded potential outcomes"
+    authors:
+      - P. Hull
+    id: "arXiv:2608.09812v4, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Extends endpoint estimators by averaging over independent Bernoulli draws and reduces minimax squared loss to cube vertices."
+  - title: "Sharp minimax theory for randomized experiments"
+    authors:
+      - T. Sudijono
+      - E. Dobriban
+      - E. Tchetgen Tchetgen
+    id: "arXiv:2608.13822v2, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Uses random endpoint potential outcomes and Jensen's inequality in randomized experiments, supplying direct applications for exact-outcome minimax rules."
+  - title: "Product-form estimators: exploiting independence to scale up Monte Carlo"
+    authors:
+      - J. Kuntz
+      - F. R. Crucinio
+      - A. M. Johansen
+    id: "Statistics and Computing 32, article 12, 2022 (doi:10.1007/s11222-021-10069-9)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Theorem 1 and Section 4 give the product-form estimator and its unequal-count Hoeffding/ANOVA variance attenuation formula (see also Hoeffding 1948, Efron and Stein 1981, Korolyuk and Borovskich 1994, Owen 2013, and O'Donnell 2014)."
+  - title: "Sampling Techniques"
+    authors:
+      - W. G. Cochran
+    id: "3rd edition, Wiley, 1977"
+    type: book
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical two-stage and survey response-variance decompositions (Sections 10.3, 11.6, and 13.10; see also Hansen, Hurwitz, and Bershad 1961)."
+  - title: "Statistical Decision Functions"
+    authors:
+      - A. Wald
+    id: "Wiley, 1950"
+    type: book
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Page 142, Example I, footnote 11 displays the minimax binomial estimator and credits Herman Rubin before Hodges and Lehmann (1950)."
+  - title: "Some problems in minimax point estimation"
+    authors:
+      - J. L. Hodges, Jr.
+      - E. L. Lehmann
+    id: "Annals of Mathematical Statistics 21:182-197, 1950 (doi:10.1214/aoms/1177729838)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical minimax squared-loss bounds for binomial and bounded-mean problems (see also Hodges and Lehmann, Proc. Second Berkeley Symp., pp. 13-22, 1951, for the differential score method, and Essays in Honor of C. R. Rao, pp. 325-327, 1982, for SRS)."
+  - title: "The minimax value of outcome feedback in budget-constrained adaptive sampling"
+    authors:
+      - S. Tao
+    id: "arXiv:2611.28252v1, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Section 4 directly anticipates the random-count beta-prior lower-bound formula used in Lemma 7."
+  - title: "An ancillarity paradox in the estimation of multinomial probabilities"
+    authors:
+      - K. He
+    id: "Journal of the American Statistical Association 85:824-828, 1990 (doi:10.1080/01621459.1990.10474946)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Treats random ancillary sample sizes in multinomial minimax estimation (see also He 1995 and Amrhein, JASA 90:1107-1111, 1995)."
+  - title: "Minimax unbiased estimation for finite populations with bounded outcomes"
+    authors:
+      - P. M. Aronow
+      - P. Lopatto
+    id: "arXiv:2605.20572v1, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Inclusion-based minimax unbiased variance bounds for finite populations with bounded exact outcomes."
+  - title: "Equivalent comparisons of experiments"
+    authors:
+      - D. Blackwell
+    id: "Annals of Mathematical Statistics 24:265-272, 1953 (doi:10.1214/aoms/1177729032)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical comparison of experiments (see also Le Cam, Ann. Math. Statist. 35:1419-1455, 1964, and Plaskota, J. Complexity 12:416-439, 1996)."
+  - title: "The effective sample size and an alternative small-sample degrees-of-freedom method"
+    authors:
+      - C. Faes
+      - G. Molenberghs
+      - M. Aerts
+      - G. Verbeke
+      - M. G. Kenward
+    id: "The American Statistician 63:389-399, 2009 (doi:10.1198/tast.2009.08196)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Records the classical compound-symmetric effective sample size k / (1 + (k - 1) lambda) and general GLS precision 1^T R^(-1) 1 (see also Kish 1965; Donner, Birkett, and Buck 1981; Rao and Scott 1992; Rutterford, Copas, and Eldridge 2015)."
+  - title: "When more sampling hurts: the modal ceiling and correlation ceiling of test-time scaling"
+    authors:
+      - Y. Y. Bay
+      - K. A. Yearick
+    id: "arXiv:2606.28661v1, 2026"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Exhibits the exchangeable effective sample size and correlation ceiling in benchmark/test-time evaluation (see also Miller 2024, Wu, Nair, and Candes 2026, Cheng et al. 2026, and Fitas 2026)."
+  - title: "Multivariate Jacobi and Laguerre polynomials, infinite-dimensional extensions, and their probabilistic connections with multivariate Hahn and Meixner polynomials"
+    authors:
+      - R. C. Griffiths
+      - D. Spano
+    id: "Bernoulli 17:1095-1125, 2011 (doi:10.3150/10-BEJ305)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Proposition 5.1 realizes Hahn polynomials as posterior beta-binomial moments, matching the linear and quadratic martingale factors in the tilted two-color Polya family of Theorem 9 (see also Eggenberger and Polya 1923, Skellam 1948, and Blackwell and MacQueen 1973)."
+  - title: "On least squares and linear combination of observations"
+    authors:
+      - A. C. Aitken
+    id: "Proceedings of the Royal Society of Edinburgh 55:42-48, 1936 (doi:10.1017/S0370164600014346)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Classical generalized least squares weighting underlying the ordered-prefix summary in Proposition 10 (see also Liang and Zeger, Biometrika 73:13-22, 1986)."
+  - title: "A family of multivariate binary distributions for simulating correlated binary variables with specified marginal means and correlations"
+    authors:
+      - B. F. Qaqish
+    id: "Biometrika 90:455-463, 2003 (doi:10.1093/biomet/90.2.455)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Introduces the conditional linear binary family used as the base sign law in Proposition 10 (see also Preisser and Qaqish 2014; Jacobs and Lewis 1978, 1983; Nalpantidi and Karlis 2025)."
+  - title: "Optimal designs for parameters of shifted Ornstein-Uhlenbeck sheets measured on monotonic sets"
+    authors:
+      - S. Baran
+      - M. Stehlik
+    id: "Statistics & Probability Letters 99:114-124, 2015 (doi:10.1016/j.spl.2015.01.006)"
+    type: paper
+    relationship: background
+    author_endorsement: not-contacted
+    note: "Equation (2.1) gives the classical decaying-product precision sum 1 + sum (1 - r_j)/(1 + r_j) used in Proposition 10 (see also Kiselak and Stehlik, Statist. Probab. Lett. 78:1388-1396, 2008)."
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4/blob/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf/Mathlib/Analysis/Matrix/LDL.lean"
+    relationship: adapts
+    note: >-
+      Specialized via Mathlib's LDL decomposition by Alexander Bentkamp to construct the lower
+      triangular square factor of any positive definite correlation matrix in
+      RepeatedMeasurements/Statistics/Estimation/WeightingRepeatsOrderedFactor.lean.
+  - id: "https://github.com/cslib-community/cslib-frontier/blob/b14566fe94ac7143b58d1f625873665db54c8f56/CslibFrontier/Foundations/BooleanAnalysis/BiasedFourier.lean"
+    relationship: independent
+    note: >-
+      Independent Lean 4 formalization of normalized biased Boolean Fourier analysis by V. Liew
+      (CSLib Frontier). Not imported or adapted; our proof uses unnormalized centered monomials
+      to cover deterministic endpoints, heterogeneous means, and unbounded second-moment laws.
+  - id: "https://linglib.io/docs/Linglib/Core/Probability/Combinatorics/PolyaUrn.html"
+    relationship: independent
+    note: >-
+      Independent Lean 4 Polya urn formalization by the Linglib project. Not imported or adapted.
+  - id: "https://github.com/ethanxli/lean-regression/blob/698c290bb6a7d2241db21fc5cfe70ae0a80dabc6/LeanRegression/GLS.lean"
+    relationship: independent
+    note: >-
+      Independent Lean 4 generalized least squares formalization by E. Li. Not imported or
+      adapted; our prefix upper proof covers singular realized covariances under a positive
+      definite ceiling.
+
+status:
+  scope: >-
+    Challenge.lean states nine principal theorems using only Mathlib imports: heterogeneous
+    independent transfer and factor-one exact recovery for scalar and vector targets (Theorem 1),
+    sharpness for any prescribed finite frequency profile (Theorem 2), the sharp equal-counts
+    factor max(1, 1 / (k (1 - rho))) (Corollary 3), whole-record comparison and factor-one exact
+    recovery (Proposition 4), strict finite-design shrinkage factors for C > 1 (Corollary 6),
+    random-count and fixed-count common sign lower bounds (Lemma 7), correlated within-site
+    transfer, exact recovery, and shrinkage under a covariance cap lambda in [0, 1] (Theorem 9),
+    the correlated exchangeable local prefix family, sharpness, and universal criterion
+    (Theorem 9), and the positive definite ordered correlation-matrix transfer, target-envelope
+    shrinkage, ternary real and conditional-linear sign sharpness, and decaying-product separation
+    at half coverage (Proposition 10).
+  completeness: complete
+  deliverables:
+    - name: Solution
+      file: Solution.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Claude Opus 5.6, GPT 6.3 Astra, and Gemini 4 Neon developed proofs and formalizations
+        under Ryan Saklad's direction. Lean 4 checked all formal proofs against Mathlib.
+  notes: >-
+    Most arguments, Lean 4 proofs, and exposition were produced by Claude Opus 5.6,
+    GPT 6.3 Astra, and Gemini 4 Neon under Ryan Saklad's direction.
+
+fidelity:
+  divergences: >-
+    Challenge.lean formalizes the main transfer, shrinkage, sharpness, and universal-equivalence
+    statements in terms of attainable uniform risk bounds, matching the manuscript's direct Lean
+    scope; passing from attainable bounds to infima and intermediate law classes by set inclusion,
+    the numerical arithmetic illustration in Table 1, and the vector whole-record calculation
+    (eq. (4) for vector targets) are deduced on paper from the formalized theorems. Corollary 3
+    (`equal_counts_sharp_factor`) states the upper transfer for scalar targets; the corresponding
+    vector-target upper bound follows directly from `transfer_and_factor_one_exact`. For ordered
+    readings the challenge states the shrinkage bound (13). The finite-size bound (14) follows
+    on paper by the same target envelope argument as for independent readings. Internal proof
+    steps Lemma 5 (conditional centered-monomial expansion) and Lemma 8 (omitted-mass allocation)
+    are formalized inside the supporting modules proving Theorems 1 and 2.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Independent automated audits verified statement fidelity, quantifier scope, and axiom purity
+    against the manuscript. The work has not undergone traditional peer review.
+
+alignment:
+  namespace: RepeatedMeasurements.Main
+  statements:
+    - source: "Theorem 1 (Transfer of exact guarantees and factor-one equivalence)"
+      lean: RepeatedMeasurements.Main.transfer_and_factor_one_exact
+      module: Solution
+      status: proved
+      note: "Heterogeneous vector (and scalar) transfer to continuous polynomial rules for independent second-moment-at-most-1 laws under the profile criterion, plus factor-one equivalence for unrestricted, linear, and binary rules."
+    - source: "Theorem 2 (Sharpness for a prescribed profile)"
+      lean: RepeatedMeasurements.Main.sharpness_for_prescribed_profile
+      module: Solution
+      status: proved
+      note: "For any prescribed finite count-frequency profile (including irrational weights and zero omission), every violating factor C fails strictly on a finite randomized design comparing a linear exact rule against every arbitrary repeated estimator."
+    - source: "Corollary 3 (Equal numbers of readings)"
+      lean: RepeatedMeasurements.Main.equal_counts_sharp_factor
+      module: Solution
+      status: proved
+      note: "For uniform count k and target-weighted inclusion at most rho < 1, the sharp factor is max(1, 1 / (k (1 - rho))). The upper transfer for bounded and binary readings has a matching strict failure below the threshold."
+    - source: "Proposition 4 (Whole records)"
+      lean: RepeatedMeasurements.Main.whole_records_transfer
+      module: Solution
+      status: proved
+      note: "Complete-record averaging under RepeatPlan compares the risk of a square-integrable scalar rule with its exact loss on a random population. With readings inside the population bounds, this gives transfer and factor-one equivalence for unrestricted and linear rules."
+    - source: "Corollary 6 (Finite designs, eqs. (13)-(14))"
+      lean: RepeatedMeasurements.Main.finite_design_shrinkage
+      module: Solution
+      status: proved
+      note: "For C > 1, shrinking the transferred polynomial estimator yields strict factor C / (1 + (C - 1) R / M) under target envelope M and dimension-only scale 1 / (1 + (C - 1) a / N) under aggregate omitted mass fraction a > 0."
+    - source: "Lemma 7 (Random numbers of signs, eq. (15))"
+      lean: RepeatedMeasurements.Main.random_count_sign_lower_bound
+      module: Solution
+      status: proved
+      note: "Common sign-law lower bound E[s / ((1 + s)(L_omega + s))] for any ancillary sample-size design and s > 0, specializing to Rubin and Hodges-Lehmann's 1 / (1 + sqrt(n))^2 for fixed count n."
+    - source: "Theorem 9 (Correlated within-site readings: transfer, exact recovery, and shrinkage, eqs. (13), (21)-(22))"
+      lean: RepeatedMeasurements.Main.correlated_transfer_and_shrinkage
+      module: Solution
+      status: proved
+      note: "Vector transfer, factor-one equivalence for unrestricted and linear rules, Eq. (13) target-envelope shrinkage, and finite-dimension shrinkage under within-site covariance cap lambda in [0, 1] with effective count nu_k = k / (1 + (k - 1) lambda)."
+    - source: "Theorem 9 (Correlated within-site readings: prefix family, sharpness, and universal criterion, eqs. (22)-(25))"
+      lean: RepeatedMeasurements.Main.correlated_prefix_family_and_sharpness
+      module: Solution
+      status: proved
+      note: "Existence of a coherent exchangeable local sign prefix family for every lambda in [0, 1], prescribed-profile strict counterexamples, and exact universal equivalence for the population mean."
+    - source: "Proposition 10 (Ordered readings with a correlation matrix and decaying correlation, eqs. (13), (26)-(30))"
+      lean: RepeatedMeasurements.Main.ordered_matrix_and_decaying_correlation
+      module: Solution
+      status: proved
+      note: "For any R > 0 with unit diagonal and nu_k = 1^T R_k^(-1) 1: GLS vector transfer and Eq. (13) target-envelope shrinkage under PSD or nonnegative-weight entrywise caps, ternary real and conditional-linear sign prefix families, lower bounds, universal equivalences, decaying-product precision formula, nu_4 = 2 at r = 1/2, and half-coverage separation (k >= 4 for decaying 1/2 vs impossible for common correlation 1/2)."

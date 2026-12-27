@@ -1,0 +1,20 @@
+name = "repeated_measurements"
+version = "0.1.0"
+description = "Sharp universal risk comparisons between repeated (independent, equicorrelated, and ordered-correlation) noisy measurements and exact observations under fixed randomized sampling designs."
+keywords = ["statistics", "minimax estimation", "repeated measurements", "survey sampling", "effective sample size", "generalized least squares"]
+license = "Apache-2.0"
+defaultTargets = ["RepeatedMeasurements", "Challenge", "Solution"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "RepeatedMeasurements"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

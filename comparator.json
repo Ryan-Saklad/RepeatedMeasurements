@@ -1,0 +1,20 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "RepeatedMeasurements.Main.transfer_and_factor_one_exact",
+    "RepeatedMeasurements.Main.sharpness_for_prescribed_profile",
+    "RepeatedMeasurements.Main.equal_counts_sharp_factor",
+    "RepeatedMeasurements.Main.whole_records_transfer",
+    "RepeatedMeasurements.Main.finite_design_shrinkage",
+    "RepeatedMeasurements.Main.random_count_sign_lower_bound",
+    "RepeatedMeasurements.Main.correlated_transfer_and_shrinkage",
+    "RepeatedMeasurements.Main.correlated_prefix_family_and_sharpness",
+    "RepeatedMeasurements.Main.ordered_matrix_and_decaying_correlation"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
